@@ -7,13 +7,10 @@ while craft["crew_size"] < 1:
     craft["crew_size"] = int(input("Enter Crew Size >> "))
 
 # crew activity level
-craft["activity_level"] = (input("Enter crew activity level, 1 is for low, 2 is for medium, 3 is for high >> "))
-if craft["activity_level"] == int:
-    while craft["activity_level"] > 3 or craft["activity_level"] < 1:
-        print("too high/too low")
-        craft["activity_level"] = int(input("Enter crew activity level, 1 is for low, 2 is for medium, 3 is for high >> "))
-else:
-    craft["activity_level"] = int(input("Enter crew activity level in number, 1 is for low, 2 is for medium, 3 is for high >> "))
+craft["activity_level"] = int(input("Enter crew activity level, 1 is for low, 2 is for medium, 3 is for high >> "))
+while craft["activity_level"] > 3 or craft["activity_level"] < 1:
+    print("too high/too low")
+    craft["activity_level"] = int(input("Enter crew activity level, 1 is for low, 2 is for medium, 3 is for high >> "))
 
 # kgs of food
 craft["food"] = int(input("Enter how many kgs of food in the craft >> "))
@@ -55,7 +52,7 @@ def check_water(water, water_needed):
     elif water == water_needed:
         return "just enough water."
     else:
-        return "Too little water, must recycle urine."
+        return "Too little water, must recycle urine.  You need at lest:", water_needed
 
 # checks if the food is enough
 def check_food(food, food_needed):
@@ -64,7 +61,7 @@ def check_food(food, food_needed):
     elif food == food_needed:
         return "Just enough food for the trip."
     else:
-        return "Too low food, look for ways to get more."
+        return "Too low food, look for ways to get more. You need at lest:", food_needed
 
 # checks if the o2 is enough
 def check_o2(o2, o2_needed):
@@ -73,7 +70,7 @@ def check_o2(o2, o2_needed):
     elif o2 == o2_needed:
         return "just enough O2."
     else:
-        return "Too low O2, must refill."
+        return "Too low O2, must refill. You need at lest:", o2_needed
 
 # checks the time till all the supplies finish 
 def time_Till_Finish(water, food, o2):
